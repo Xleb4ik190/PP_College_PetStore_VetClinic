@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/pet"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/pet"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.ZooMagazin">
+
+        <!--ЭКРАН ЗАСТАВКИ  -->
+        <activity
+            android:name=".SplashActivity"
+            android:exported="true"
+            android:theme="@style/Theme.ZooMagazin">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- ГЛАВНЫЙ ЭКРАН  -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Остальные экраны -->
+        <activity android:name=".ClientsActivity" />
+        <activity android:name=".AddEditClientActivity" />
+        <activity android:name=".AddEditPetActivity" />
+        <activity android:name=".AddEditAppointmentActivity" />
+        <activity android:name=".PetsActivity" />
+        <activity android:name=".AppointmentsActivity" />
+        <activity android:name=".ShopActivity" />
+        <activity android:name=".OrdersActivity" />
+        <activity android:name=".WarehouseActivity" />
+        <activity android:name=".AnalyticsActivity" />
+
+    </application>
+
+</manifest>
