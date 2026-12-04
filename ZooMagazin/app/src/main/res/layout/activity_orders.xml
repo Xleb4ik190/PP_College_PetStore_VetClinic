@@ -5,7 +5,6 @@
     android:orientation="vertical"
     android:background="@color/bg">
 
-    <!-- Шапка -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="70dp"
@@ -36,11 +35,9 @@
             android:textStyle="bold"
             android:text="Заказы"/>
 
-        <!-- Общая сумма заказов -->
 
     </LinearLayout>
 
-    <!-- Поиск -->
     <EditText
         android:id="@+id/etSearch"
         android:layout_width="match_parent"
@@ -55,7 +52,6 @@
         android:drawablePadding="8dp"
         android:drawableStart="@android:drawable/ic_menu_search"/>
 
-    <!-- Фильтры -->
     <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -69,11 +65,9 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal">
 
-            <!-- Кнопки фильтров будут добавлены программно -->
         </LinearLayout>
     </HorizontalScrollView>
 
-    <!-- Список заказов -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvOrders"
         android:layout_width="match_parent"

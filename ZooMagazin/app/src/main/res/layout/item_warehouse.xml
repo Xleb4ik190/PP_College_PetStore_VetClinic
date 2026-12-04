@@ -23,7 +23,6 @@
             android:textStyle="bold"
             android:textColor="@color/dark"/>
 
-        <!-- Бейдж с количеством -->
         <TextView
             android:id="@+id/tvQuantityBadge"
             android:layout_width="wrap_content"

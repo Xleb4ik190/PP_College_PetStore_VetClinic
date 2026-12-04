@@ -4,7 +4,6 @@ import android.content.Context
 import androidx.room.*
 import androidx.sqlite.db.SupportSQLiteDatabase
 
-// ================= СУЩНОСТИ (ТАБЛИЦЫ) =================
 
 @Entity(tableName = "users")
 data class UserEntity(
@@ -60,7 +59,7 @@ data class OrderEntity(
     val totalPrice: Int,
     val status: String,
     val date: Long = System.currentTimeMillis(),
-    val itemsDescription: String = "" // <-- ДОБАВЛЕНО: Состав заказа
+    val itemsDescription: String = ""
 )
 
 @Entity(tableName = "appointments")
@@ -79,14 +78,12 @@ data class OrderWithUser(
     val status: String,
     val date: Long,
     val userName: String,
-    val itemsDescription: String // <-- ДОБАВЛЕНО
+    val itemsDescription: String
 )
 
-// ================= DAO (ЗАПРОСЫ) =================
 
 @Dao
 interface ShopDao {
-    // --- ПОЛЬЗОВАТЕЛИ ---
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertUser(user: UserEntity): Long
     @Update
@@ -102,7 +99,7 @@ interface ShopDao {
     @Query("SELECT COUNT(*) FROM users")
     suspend fun getUsersCount(): Int
 
-    // --- ТОВАРЫ ---
+
     @Query("SELECT * FROM products")
     suspend fun getAllProducts(): List<ProductEntity>
     @Insert(onConflict = OnConflictStrategy.REPLACE)
@@ -110,7 +107,6 @@ interface ShopDao {
     @Delete
     suspend fun deleteProduct(product: ProductEntity)
 
-    // --- СКЛАД ---
     @Query("SELECT * FROM warehouse")
     suspend fun getAllWarehouseItems(): List<WarehouseEntity>
     @Insert(onConflict = OnConflictStrategy.REPLACE)
@@ -122,7 +118,6 @@ interface ShopDao {
     @Query("DELETE FROM warehouse WHERE productId = :productId")
     suspend fun deleteWarehouseItem(productId: Int)
 
-    // --- ПИТОМЦЫ ---
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertPet(pet: PetEntity): Long
     @Update
@@ -136,7 +131,7 @@ interface ShopDao {
     @Query("SELECT COUNT(*) FROM pets")
     suspend fun getPetsCount(): Int
 
-    // --- ЗАКАЗЫ ---
+
     @Insert
     suspend fun insertOrder(order: OrderEntity): Long
     @Query("""
@@ -149,7 +144,6 @@ interface ShopDao {
     @Query("UPDATE orders SET status = :newStatus WHERE id = :orderId")
     suspend fun updateOrderStatus(orderId: Int, newStatus: String)
 
-    // --- ЗАПИСИ НА ПРИЁМ ---
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAppointment(appointment: AppointmentEntity): Long
     @Update
@@ -164,7 +158,6 @@ interface ShopDao {
     suspend fun deleteOrder(order: OrderEntity)
 }
 
-// ================= БАЗА ДАННЫХ =================
 
 @Database(
     entities = [
@@ -175,7 +168,7 @@ interface ShopDao {
         OrderEntity::class,
         AppointmentEntity::class
     ],
-    version = 6, // <-- УВЕЛИЧЕНО ДО 6
+    version = 6,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {

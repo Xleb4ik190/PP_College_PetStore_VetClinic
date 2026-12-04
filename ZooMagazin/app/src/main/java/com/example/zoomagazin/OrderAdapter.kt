@@ -9,7 +9,7 @@ import androidx.recyclerview.widget.RecyclerView
 class OrderAdapter(
     private val orders: List<Order>,
     private val onClick: (Order) -> Unit,
-    private val onLongClick: (Order) -> Unit // <-- ДОБАВЛЕНО
+    private val onLongClick: (Order) -> Unit
 ) : RecyclerView.Adapter<OrderAdapter.OrderViewHolder>() {
 
     class OrderViewHolder(view: View) : RecyclerView.ViewHolder(view) {
@@ -48,7 +48,6 @@ class OrderAdapter(
 
         holder.itemView.setOnClickListener { onClick(order) }
 
-        // ДОБАВЛЕНО: обработка долгого нажатия
         holder.itemView.setOnLongClickListener {
             onLongClick(order)
             true

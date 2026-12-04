@@ -41,22 +41,19 @@ class OrdersActivity : BaseActivity() {
             orders.clear()
             for (o in dbOrders) {
                 val statusEnum = try { OrderStatus.valueOf(o.status) } catch (e: Exception) { OrderStatus.PROCESSING }
-                // Передаем состав заказа (itemsDescription)
                 orders.add(Order(o.id, o.userName, o.totalPrice, statusEnum, o.itemsDescription))
             }
 
-            // Создаем адаптер с обработчиками клика и долгого клика
             val adapter = OrderAdapter(
                 orders,
                 onClick = { order -> showOrderDetails(order) },
-                onLongClick = { order -> showDeleteConfirmation(order) } // <-- ДОБАВЛЕНО
+                onLongClick = { order -> showDeleteConfirmation(order) }
             )
             findViewById<RecyclerView>(R.id.rvOrders).adapter = adapter
         }
     }
 
     private fun showOrderDetails(order: Order) {
-        // Добавляем вывод состава заказа
         val message = """
             Клиент: ${order.customerName}
             Сумма: ${order.totalPrice} ₽
@@ -79,7 +76,6 @@ class OrdersActivity : BaseActivity() {
             .show()
     }
 
-    // --- НОВЫЙ МЕТОД: Подтверждение удаления ---
     private fun showDeleteConfirmation(order: Order) {
         AlertDialog.Builder(this)
             .setTitle("Удалить заказ?")
@@ -87,10 +83,8 @@ class OrdersActivity : BaseActivity() {
             .setPositiveButton("Удалить") { _, _ ->
                 lifecycleScope.launch {
                     withContext(Dispatchers.IO) {
-                        // Находим заказ в базе, чтобы удалить его по ID
                         val orderToDelete = db.shopDao().getAllOrdersWithUserNames().find { it.id == order.id }
                         if (orderToDelete != null) {
-                            // Создаем сущность для удаления
                             db.shopDao().deleteOrder(
                                 OrderEntity(
                                     id = orderToDelete.id,
@@ -98,13 +92,12 @@ class OrdersActivity : BaseActivity() {
                                     totalPrice = orderToDelete.totalPrice,
                                     status = orderToDelete.status,
                                     date = orderToDelete.date
-                                    // itemsDescription можно не передавать, так как удаление идет по ID
                                 )
                             )
                         }
                     }
                     Toast.makeText(this@OrdersActivity, "Заказ удален", Toast.LENGTH_SHORT).show()
-                    loadOrdersFromDb() // Обновляем список
+                    loadOrdersFromDb()
                 }
             }
             .setNegativeButton("Отмена", null)

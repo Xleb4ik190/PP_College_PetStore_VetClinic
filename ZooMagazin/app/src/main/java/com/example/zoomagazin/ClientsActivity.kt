@@ -51,27 +51,11 @@ class ClientsActivity : BaseActivity(), UserAdapter.OnUserClick {
         lifecycleScope.launch {
             var dbUsers = withContext(Dispatchers.IO) { db.shopDao().getAllUsersSorted() }
 
-            if (dbUsers.isEmpty()) {
-                withContext(Dispatchers.IO) {
-                    db.shopDao().insertUser(
-                        UserEntity(
-                            firstName = "Иван",
-                            lastName = "Иванов",
-                            patronymic = "Иванович",
-                            phone = "+79990000000",
-                            address = "г. Москва"
-                        )
-                    )
-                }
-                dbUsers = withContext(Dispatchers.IO) { db.shopDao().getAllUsersSorted() }
-            }
-
             users.clear()
             users.addAll(dbUsers)
             adapter.notifyDataSetChanged()
             tvTotal.text = "Всего клиентов: ${users.size}"
 
-            // Отладочный вывод всех клиентов с их ID
             for (u in dbUsers) {
                 Log.d("CLIENT_DEBUG", "Клиент в базе: id=${u.id}, name=${u.fullName}")
             }

@@ -46,11 +46,9 @@ class PetsActivity : BaseActivity(), PetAdapter.OnPetClick {
 
     private fun refresh() {
         lifecycleScope.launch {
-            // Берем питомцев из Room
             val dbPets = withContext(Dispatchers.IO) { db.shopDao().getAllPetsList() }
 
             pets.clear()
-            // Мапим PetEntity в Pet (для адаптера)
             pets.addAll(dbPets.map {
                 Pet(
                     id = it.id.toLong(),

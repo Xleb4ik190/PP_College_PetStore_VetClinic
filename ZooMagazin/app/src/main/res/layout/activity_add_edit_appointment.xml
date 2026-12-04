@@ -6,7 +6,6 @@
     android:orientation="vertical"
     android:background="@color/bg">
 
-    <!-- Шапка -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="70dp"
@@ -55,7 +54,6 @@
                 android:padding="16dp"
                 android:orientation="vertical">
 
-                <!-- Питомец -->
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -69,9 +67,8 @@
                     android:layout_height="48dp"
                     android:layout_marginTop="4dp"
                     android:layout_marginBottom="16dp"
-                    android:textColor="@color/black"/> <!-- Фон выпадающего меню -->
+                    android:textColor="@color/black"/>
 
-                <!-- Услуга -->
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -86,7 +83,6 @@
                     android:layout_marginBottom="16dp"
                     android:textColor="@color/black"/>
 
-                <!-- Дата и время -->
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -104,7 +100,6 @@
                     android:textColor="@color/black"
                     android:hint="20.05.2026 10:00"/>
 
-                <!-- Статус -->
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

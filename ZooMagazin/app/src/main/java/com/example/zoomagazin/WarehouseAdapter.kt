@@ -9,7 +9,7 @@ import androidx.recyclerview.widget.RecyclerView
 class WarehouseAdapter(
     private val items: List<WarehouseItem>,
     private val onClick: (WarehouseItem) -> Unit,
-    private val onLongClick: (WarehouseItem) -> Unit // ДОБАВЛЕНО
+    private val onLongClick: (WarehouseItem) -> Unit
 ) : RecyclerView.Adapter<WarehouseAdapter.WarehouseViewHolder>() {
 
     class WarehouseViewHolder(view: View) : RecyclerView.ViewHolder(view) {
@@ -40,7 +40,6 @@ class WarehouseAdapter(
         }
 
         holder.itemView.setOnClickListener { onClick(item) }
-        // ДОБАВЛЕНО: обработка долгого нажатия
         holder.itemView.setOnLongClickListener {
             onLongClick(item)
             true

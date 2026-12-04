@@ -46,7 +46,6 @@ class AddEditAppointmentActivity : BaseActivity() {
         loadPetsToSpinner()
 
         val services = arrayOf("Вакцинация", "Осмотр", "Стрижка", "УЗИ")
-        // Используем нашу функцию для черного текста
         spinnerService.adapter = createBlackTextAdapter(this, services)
 
         val statuses = arrayOf("Запланировано", "В процессе", "Завершён")
@@ -69,13 +68,11 @@ class AddEditAppointmentActivity : BaseActivity() {
         btnDelete.setOnClickListener { showDeleteConfirmation() }
     }
 
-    // --- ВСПОМОГАТЕЛЬНАЯ ФУНКЦИЯ ДЛЯ ЧЕРНОГО ТЕКСТА И ОТСТУПОВ ---
     private fun createBlackTextAdapter(context: Context, items: Array<String>): ArrayAdapter<String> {
         return object : ArrayAdapter<String>(context, android.R.layout.simple_spinner_item, items) {
             override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
                 val view = super.getView(position, convertView, parent) as TextView
                 view.setTextColor(android.graphics.Color.BLACK)
-                // Добавляем отступы для самого поля Spinner (сверху/снизу по 12dp)
                 val density = context.resources.displayMetrics.density
                 val padding = (12 * density).toInt()
                 view.setPadding(view.paddingLeft, padding, view.paddingRight, padding)
@@ -87,7 +84,6 @@ class AddEditAppointmentActivity : BaseActivity() {
                 view.setTextColor(android.graphics.Color.BLACK)
                 view.setBackgroundColor(android.graphics.Color.WHITE)
 
-                // Добавляем отступы для элементов выпадающего списка (сверху/снизу по 16dp)
                 val density = context.resources.displayMetrics.density
                 val paddingVertical = (16 * density).toInt()
                 val paddingHorizontal = (12 * density).toInt()

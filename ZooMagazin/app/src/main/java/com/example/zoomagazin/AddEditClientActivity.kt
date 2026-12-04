@@ -49,7 +49,6 @@ class AddEditClientActivity : BaseActivity() {
         etAddress = findViewById(R.id.etAddress)
         btnDelete = findViewById(R.id.btnDelete)
 
-        // ВАЖНО: читаем ID ТОЛЬКО из intent. Восстановление из savedInstanceState
         // нужно только при повороте экрана.
         editId = if (savedInstanceState != null) {
             savedInstanceState.getInt(STATE_EDIT_ID, -1)

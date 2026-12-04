@@ -35,7 +35,6 @@ class ShopActivity : BaseActivity() {
         adapter = ProductAdapter(products) { addToCart(it) }
         rv.adapter = adapter
 
-        // Загружаем товары из БД
         loadProducts()
 
         btnOpenCart.setOnClickListener { showCartDialog() }
@@ -95,7 +94,6 @@ class ShopActivity : BaseActivity() {
         if (cartItems.isEmpty()) return
         val total = cartItems.sumOf { it.product.price * it.quantity }
 
-        // Загружаем список клиентов из БД для выбора
         lifecycleScope.launch {
             val usersList = withContext(Dispatchers.IO) { db.shopDao().getAllUsers() }
             val userNames = usersList.map { it.fullName }.toTypedArray()
@@ -109,13 +107,11 @@ class ShopActivity : BaseActivity() {
                 return@launch
             }
 
-            // Создаем выпадающий список (Spinner) программно
             val spinner = android.widget.Spinner(this@ShopActivity)
             val adapter = android.widget.ArrayAdapter(this@ShopActivity, android.R.layout.simple_spinner_dropdown_item, userNames)
             spinner.adapter = adapter
-            spinner.setPadding(48, 32, 48, 32) // Отступы для красоты
+            spinner.setPadding(48, 32, 48, 32)
 
-            // Показываем диалоговое окно с выбором
             android.app.AlertDialog.Builder(this@ShopActivity)
                 .setTitle("Оформление заказа")
                 .setMessage("Выберите клиента из списка:")
@@ -132,22 +128,19 @@ class ShopActivity : BaseActivity() {
 
     private fun processCheckout(userId: Int, total: Int) {
         lifecycleScope.launch {
-            // 1. Формируем текстовое описание заказа (СОСТАВ)
             val itemsText = cartItems.joinToString(", ") {
                 "${it.product.name} x${it.quantity}"
             }
             withContext(Dispatchers.IO) {
-                // 1. Создаем заказ
                 db.shopDao().insertOrder(
                     OrderEntity(
-                        userId = userId, // Берем ID выбранного клиента
+                        userId = userId,
                         totalPrice = total,
                         status = "PROCESSING",
                         itemsDescription = itemsText
                     )
                 )
 
-                // 2. Списываем товары со склада
                 for (item in cartItems) {
                     val currentQty = db.shopDao().getQuantity(item.product.id) ?: 0
                     val newQty = (currentQty - item.quantity).coerceAtLeast(0)

@@ -26,17 +26,14 @@ class AnalyticsActivity : BaseActivity() {
 
     private fun loadAnalytics() {
         lifecycleScope.launch {
-            // 1. Загружаем данные из БД
             val orders = withContext(Dispatchers.IO) { db.shopDao().getAllOrdersWithUserNames() }
             val usersCount = withContext(Dispatchers.IO) { db.shopDao().getUsersCount() }
             val petsCount = withContext(Dispatchers.IO) { db.shopDao().getPetsCount() }
             val warehouseItems = withContext(Dispatchers.IO) { db.shopDao().getAllWarehouseItems() }
             val products = withContext(Dispatchers.IO) { db.shopDao().getAllProducts() }
 
-            // 2. Считаем выручку (сумма всех завершенных заказов)
             val revenue = orders.filter { it.status == "COMPLETED" }.sumOf { it.totalPrice }
 
-            // 3. Ищем товары, которых мало (меньше 5 шт)
             val lowStockProducts = mutableListOf<String>()
             for (item in warehouseItems) {
                 if (item.quantity < 5) {
@@ -45,7 +42,6 @@ class AnalyticsActivity : BaseActivity() {
                 }
             }
 
-            // 4. Выводим данные на экран
             findViewById<TextView>(R.id.tvRevenue).text = "$revenue ₽"
             findViewById<TextView>(R.id.tvOrdersCount).text = orders.size.toString()
             findViewById<TextView>(R.id.tvClientsCount).text = usersCount.toString()

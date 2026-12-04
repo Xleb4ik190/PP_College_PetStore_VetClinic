@@ -35,14 +35,12 @@ class WarehouseActivity : BaseActivity() {
         val rv = findViewById<RecyclerView>(R.id.rvWarehouse)
         rv.layoutManager = LinearLayoutManager(this)
 
-        // Создаем адаптер с обработчиками короткого и долгого нажатия
         adapter = WarehouseAdapter(items,
             onClick = { item -> showManageItemDialog(item) },
-            onLongClick = { item -> showDeleteConfirmation(item) } // ВЫЗОВ ДИАЛОГА УДАЛЕНИЯ
+            onLongClick = { item -> showDeleteConfirmation(item) }
         )
         rv.adapter = adapter
 
-        // Обработчик нажатия на кнопку "Добавить товар"
         findViewById<FloatingActionButton>(R.id.fabAddProduct).setOnClickListener {
             showAddProductDialog()
         }
@@ -52,7 +50,7 @@ class WarehouseActivity : BaseActivity() {
 
     override fun onResume() {
         super.onResume()
-        loadDataFromDb() // Обновляем данные при возврате на экран
+        loadDataFromDb()
     }
 
     private fun loadDataFromDb() {
@@ -83,7 +81,6 @@ class WarehouseActivity : BaseActivity() {
     private fun filterList() {
         val filtered = if (currentSearchQuery.isEmpty()) items else items.filter { it.name.contains(currentSearchQuery, ignoreCase = true) }
 
-        // Пересоздаем адаптер с новым отфильтрованным списком и теми же обработчиками
         adapter = WarehouseAdapter(filtered,
             onClick = { item -> showManageItemDialog(item) },
             onLongClick = { item -> showDeleteConfirmation(item) }
@@ -91,7 +88,6 @@ class WarehouseActivity : BaseActivity() {
         findViewById<RecyclerView>(R.id.rvWarehouse).adapter = adapter
     }
 
-    // --- ДИАЛОГ УДАЛЕНИЯ ТОВАРА ---
     private fun showDeleteConfirmation(item: WarehouseItem) {
         AlertDialog.Builder(this)
             .setTitle("Удалить товар?")
@@ -99,24 +95,21 @@ class WarehouseActivity : BaseActivity() {
             .setPositiveButton("Удалить") { _, _ ->
                 lifecycleScope.launch {
                     withContext(Dispatchers.IO) {
-                        // 1. Удаляем запись о количестве на складе
                         db.shopDao().deleteWarehouseItem(item.id)
 
-                        // 2. Удаляем сам товар из базы
                         val productEntity = db.shopDao().getAllProducts().find { it.id == item.id }
                         if (productEntity != null) {
                             db.shopDao().deleteProduct(productEntity)
                         }
                     }
                     Toast.makeText(this@WarehouseActivity, "Товар удален", Toast.LENGTH_SHORT).show()
-                    loadDataFromDb() // Перезагружаем список
+                    loadDataFromDb()
                 }
             }
             .setNegativeButton("Отмена", null)
             .show()
     }
 
-    // --- ДИАЛОГ ДОБАВЛЕНИЯ НОВОГО ТОВАРА ---
     private fun showAddProductDialog() {
         val container = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -173,7 +166,6 @@ class WarehouseActivity : BaseActivity() {
         }
     }
 
-    // --- УПРАВЛЕНИЕ ОСТАТКАМИ (Приход/Расход) ---
     private fun showManageItemDialog(item: WarehouseItem) {
         val container = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL

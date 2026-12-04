@@ -49,7 +49,6 @@ class AppointmentsActivity : BaseActivity(), AppointmentAdapter.OnAppointmentCli
             val dbApps = withContext(Dispatchers.IO) { db.shopDao().getAllAppointments() }
 
             appointments.clear()
-            // Преобразуем AppointmentEntity в Appointment для старого адаптера
             appointments.addAll(dbApps.map {
                 Appointment(
                     id = it.id.toLong(),

@@ -35,7 +35,6 @@ class AppointmentAdapter(
         holder.tvServiceAndDate.text = "${a.service} • ${a.date}"
         holder.tvStatus.text = a.status
 
-        // Красим бейдж в зависимости от статуса
         val context = holder.itemView.context
         when (a.status) {
             "Завершён" -> {
@@ -46,7 +45,7 @@ class AppointmentAdapter(
                 holder.tvStatus.setBackgroundResource(R.drawable.bg_badge_warning)
                 holder.tvStatus.setTextColor(ContextCompat.getColor(context, R.color.warning))
             }
-            else -> { // Запланировано
+            else -> {
                 holder.tvStatus.setBackgroundResource(R.drawable.bg_badge_info)
                 holder.tvStatus.setTextColor(ContextCompat.getColor(context, R.color.badge_info_text))
             }

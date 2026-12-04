@@ -3,23 +3,16 @@
 
 
     <style name="Theme.ZooMagazin" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <!-- Основные цвета (берутся из вашего colors.xml) -->
         <item name="colorPrimary">@color/primary</item>
         <item name="colorPrimaryVariant">@color/primary_dark</item>
         <item name="colorOnPrimary">@color/white</item>
 
-        <!-- Цвет фона приложения -->
         <item name="android:windowBackground">@color/bg</item>
 
-        <!-- Настройки системных панелей (чтобы убрать наезд на статус-бар) -->
-        <!-- Делаем статус-бар красным под цвет шапки -->
         <item name="android:statusBarColor">@color/primary</item>
-        <!-- Иконки в статус-баре (время, батарея) будут белыми, чтобы их было видно на красном -->
         <item name="android:windowLightStatusBar">true</item>
 
-        <!-- Настройки навигационной панели (кнопки снизу) -->
         <item name="android:navigationBarColor">@color/white</item>
-        <!-- Иконки навигации будут темными на белом фоне -->
         <item name="android:windowLightNavigationBar" tools:targetApi="35">true</item>
         <item name="android:windowOptOutEdgeToEdgeEnforcement" tools:targetApi="35">true</item>
     </style>

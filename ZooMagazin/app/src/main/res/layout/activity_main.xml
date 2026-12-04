@@ -223,7 +223,6 @@
                 app:strokeColor="@color/bg"
                 android:textColor="@color/dark"/>
 
-            <!-- Подпись автора -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

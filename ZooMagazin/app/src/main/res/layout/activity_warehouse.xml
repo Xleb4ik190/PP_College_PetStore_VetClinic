@@ -6,7 +6,6 @@
     android:orientation="vertical"
     android:background="@color/bg">
 
-    <!-- Шапка -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="70dp"
@@ -38,7 +37,6 @@
             android:text="Склад"/>
     </LinearLayout>
 
-    <!-- Поиск -->
     <EditText
         android:id="@+id/etSearch"
         android:layout_width="match_parent"
@@ -53,7 +51,6 @@
         android:drawablePadding="8dp"
         android:drawableStart="@android:drawable/ic_menu_search"/>
 
-    <!-- Список товаров -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvWarehouse"
         android:layout_width="match_parent"
@@ -62,7 +59,6 @@
         android:padding="16dp"
         android:clipToPadding="false"/>
 
-    <!-- Кнопка добавления -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fabAddProduct"
         android:layout_width="wrap_content"
