@@ -43,8 +43,6 @@ class AddEditAppointmentActivity : BaseActivity() {
         spinnerStatus = findViewById(R.id.spinnerStatus)
         btnDelete = findViewById(R.id.btnDelete)
 
-        loadPetsToSpinner()
-
         val services = arrayOf("Вакцинация", "Осмотр", "Стрижка", "УЗИ")
         spinnerService.adapter = createBlackTextAdapter(this, services)
 
@@ -55,13 +53,14 @@ class AddEditAppointmentActivity : BaseActivity() {
         if (editId != -1) {
             tvTitle.text = "Редактировать запись"
             btnDelete.visibility = View.VISIBLE
-            loadAppointment()
         } else {
             tvTitle.text = "Новая запись"
             btnDelete.visibility = View.GONE
             val sdf = SimpleDateFormat("dd.MM.yyyy HH:mm", Locale.getDefault())
             etDate.setText(sdf.format(Date()))
         }
+
+        loadPetsToSpinnerAndAppointment()
 
         findViewById<ImageView>(R.id.btnBack).setOnClickListener { finish() }
         findViewById<MaterialButton>(R.id.btnSave).setOnClickListener { save() }
@@ -83,18 +82,16 @@ class AddEditAppointmentActivity : BaseActivity() {
                 val view = super.getDropDownView(position, convertView, parent) as TextView
                 view.setTextColor(android.graphics.Color.BLACK)
                 view.setBackgroundColor(android.graphics.Color.WHITE)
-
                 val density = context.resources.displayMetrics.density
                 val paddingVertical = (16 * density).toInt()
                 val paddingHorizontal = (12 * density).toInt()
                 view.setPadding(paddingHorizontal, paddingVertical, paddingHorizontal, paddingVertical)
-
                 return view
             }
         }
     }
 
-    private fun loadPetsToSpinner() {
+    private fun loadPetsToSpinnerAndAppointment() {
         lifecycleScope.launch {
             petsList = withContext(Dispatchers.IO) { db.shopDao().getAllPetsList() }
 
@@ -105,23 +102,23 @@ class AddEditAppointmentActivity : BaseActivity() {
             }
 
             spinnerPetName.adapter = createBlackTextAdapter(this@AddEditAppointmentActivity, petNames)
-        }
-    }
 
-    private fun loadAppointment() {
-        lifecycleScope.launch {
-            val a = withContext(Dispatchers.IO) { db.shopDao().getAppointmentById(editId) } ?: return@launch
-            etDate.setText(a.date)
+            if (editId != -1) {
+                val a = withContext(Dispatchers.IO) { db.shopDao().getAppointmentById(editId) }
+                if (a != null) {
+                    etDate.setText(a.date)
 
-            val petAdapter = spinnerPetName.adapter as ArrayAdapter<String>
-            val petPos = petAdapter.getPosition(a.petName)
-            if (petPos >= 0) spinnerPetName.setSelection(petPos)
+                    val petAdapter = spinnerPetName.adapter as ArrayAdapter<String>
+                    val petPos = petAdapter.getPosition(a.petName)
+                    if (petPos >= 0) spinnerPetName.setSelection(petPos)
 
-            val servicesAdapter = spinnerService.adapter as ArrayAdapter<String>
-            spinnerService.setSelection(servicesAdapter.getPosition(a.service))
+                    val servicesAdapter = spinnerService.adapter as ArrayAdapter<String>
+                    spinnerService.setSelection(servicesAdapter.getPosition(a.service))
 
-            val statusAdapter = spinnerStatus.adapter as ArrayAdapter<String>
-            spinnerStatus.setSelection(statusAdapter.getPosition(a.status))
+                    val statusAdapter = spinnerStatus.adapter as ArrayAdapter<String>
+                    spinnerStatus.setSelection(statusAdapter.getPosition(a.status))
+                }
+            }
         }
     }
 

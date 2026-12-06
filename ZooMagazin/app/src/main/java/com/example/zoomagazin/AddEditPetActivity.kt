@@ -6,12 +6,12 @@ import android.text.Editable
 import android.text.TextWatcher
 import android.view.View
 import android.widget.ArrayAdapter
-import android.widget.AutoCompleteTextView
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.button.MaterialButton
+import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import com.google.android.material.textfield.TextInputEditText
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -28,7 +28,7 @@ class AddEditPetActivity : BaseActivity() {
     private lateinit var etName: TextInputEditText
     private lateinit var etSpecies: TextInputEditText
     private lateinit var etBreed: TextInputEditText
-    private lateinit var actvOwner: AutoCompleteTextView
+    private lateinit var actvOwner: MaterialAutoCompleteTextView
     private lateinit var btnDelete: MaterialButton
 
     companion object {
@@ -50,25 +50,20 @@ class AddEditPetActivity : BaseActivity() {
         val tvTitle = findViewById<TextView>(R.id.tvTitle)
 
         if (petId != -1) {
-            tvTitle.text = "Редактировать питомца"
+            tvTitle.text = "Редактировать"
             btnDelete.visibility = View.VISIBLE
-            loadPetData(petId)
         } else {
             tvTitle.text = "Новый питомец"
             btnDelete.visibility = View.GONE
         }
 
         setupDirtyTracking()
-        loadUsers()
+        loadUsersAndPetData()
 
         actvOwner.setOnItemClickListener { _, _, position, _ ->
             if (position < usersList.size) {
                 selectedUserId = usersList[position].id
             }
-        }
-
-        actvOwner.setOnClickListener {
-            actvOwner.showDropDown()
         }
 
         findViewById<ImageView>(R.id.btnBack).setOnClickListener { confirmExit() }
@@ -99,7 +94,7 @@ class AddEditPetActivity : BaseActivity() {
             .show()
     }
 
-    private fun loadUsers() {
+    private fun loadUsersAndPetData() {
         lifecycleScope.launch {
             usersList = withContext(Dispatchers.IO) { db.shopDao().getAllUsers() }
 
@@ -107,21 +102,19 @@ class AddEditPetActivity : BaseActivity() {
             val adapter = ArrayAdapter(this@AddEditPetActivity, android.R.layout.simple_dropdown_item_1line, userNames)
             actvOwner.setAdapter(adapter)
             actvOwner.threshold = 0
-        }
-    }
 
-    private fun loadPetData(id: Int) {
-        lifecycleScope.launch {
-            val pet = withContext(Dispatchers.IO) { db.shopDao().getPetById(id) }
-            if (pet != null) {
-                etName.setText(pet.name)
-                etSpecies.setText(pet.species)
-                etBreed.setText(pet.breed ?: "")
+            if (petId != -1) {
+                val pet = withContext(Dispatchers.IO) { db.shopDao().getPetById(petId) }
+                if (pet != null) {
+                    etName.setText(pet.name)
+                    etSpecies.setText(pet.species)
+                    etBreed.setText(pet.breed ?: "")
 
-                selectedUserId = pet.ownerId
-                val ownerName = usersList.find { it.id == pet.ownerId }?.fullName ?: ""
-                actvOwner.setText(ownerName, false)
-                isDirty = false
+                    selectedUserId = pet.ownerId
+                    val ownerName = usersList.find { it.id == pet.ownerId }?.fullName ?: ""
+                    actvOwner.setText(ownerName, false)
+                    isDirty = false
+                }
             }
         }
     }

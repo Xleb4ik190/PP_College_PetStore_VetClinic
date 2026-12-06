@@ -3,6 +3,7 @@ package com.example.zoomagazin
 import android.content.Intent
 import android.os.Bundle
 import android.widget.TextView
+import androidx.activity.OnBackPressedCallback
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.button.MaterialButton
 import kotlinx.coroutines.Dispatchers
@@ -40,6 +41,12 @@ class MainActivity : BaseActivity() {
         findViewById<MaterialButton>(R.id.btnAnalytics).setOnClickListener {
             startActivity(Intent(this, AnalyticsActivity::class.java))
         }
+
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                finishAffinity()
+            }
+        })
     }
 
     override fun onResume() {
